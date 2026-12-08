@@ -42,7 +42,7 @@ export const LEVELS = [
         id: 5,
         name: 'Expert',
         gridSize: 16,
-        words: ['ENDOMETRIOSIS', 'MANTERRUPTION', 'MICROAGGRESSION', 'HYPERANDROGENISM'],
+        words: ['ENDOMETRIOSIS', 'PMOS', 'INSULIN', 'HYPERANDROGENISM'],
         timeLimit: null, // Count up timer
         hints: 2,
         description: '',
@@ -51,7 +51,7 @@ export const LEVELS = [
         id: 6,
         name: 'Legend',
         gridSize: 18,
-        words: ['FERTILITY JOURNEY', 'POSTNATAL ANXIETY', 'IMPOSTOR SYNDROME', 'INTERSECTIONALITY', 'MEDICAL GASLIGHTING', 'EMPOWERMENT'],
+        words: ['FERTILITY JOURNEY', 'POSTNATAL ANXIETY', 'IMPOSTOR SYNDROME', 'THYROID', 'MEDICAL GASLIGHTING', 'MENTORSHIP'],
         timeLimit: null, // Count up timer
         hints: 2,
         description: '',

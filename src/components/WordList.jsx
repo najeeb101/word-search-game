@@ -12,10 +12,7 @@ const normalize = (w) => w.replace(/\s+/g, '').toUpperCase();
 // Multi-word entries just need a proper space so the browser can wrap naturally.
 const SHY = '\u00AD';
 const HYPHENATED = {
-    INTERSECTIONALITY:  <>Inter{SHY}sectionality</>,
     ENDOMETRIOSIS:      <>Endo{SHY}metriosis</>,
-    MANTERRUPTION:      <>Manter{SHY}ruption</>,
-    MICROAGGRESSION:    <>Micro{SHY}aggression</>,
     HYPERANDROGENISM:   <>Hyper{SHY}androgenism</>,
     IMPOSTORSYNDROME:   <>Impostor Syndrome</>,
     MEDICALGASLIGHTING: <>Medical Gaslighting</>,
@@ -50,18 +47,19 @@ const WordList = ({ words, foundWords }) => {
                     const found = isWordFound(word);
                     const def = getDefinition(normalize(word));
                     const isOpen = activeWord === word;
+                    const label = def?.display ?? getDisplayWord(word);
 
                     return (
                         <div key={index} className="word-item-wrapper">
                             <div className={`word-item ${found ? 'found' : ''}`}>
                                     <span className="word-item-text">
-                                    {HYPHENATED[normalize(word)] ?? getDisplayWord(word)}
+                                    {HYPHENATED[normalize(word)] ?? label}
                                 </span>
                                 {def && (
                                     <button
                                         className={`word-info-btn ${isOpen ? 'active' : ''}`}
                                         onClick={() => toggleDefinition(word)}
-                                        aria-label={`Definition of ${getDisplayWord(word)}`}
+                                        aria-label={`Definition of ${label}`}
                                     >
                                         ⓘ
                                     </button>

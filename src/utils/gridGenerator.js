@@ -38,14 +38,19 @@ const fillEmptyCells = (grid) => {
     }
 };
 
+// How many fresh grids to try before giving up on placing every word.
+// A single attempt can fail when random placement runs out of tries,
+// which would leave a word in the list that is not in the grid.
+const MAX_GRID_ATTEMPTS = 50;
+
 /**
- * Generate a complete word search grid
+ * Place all words on a fresh empty grid (no filler letters yet)
  * @param {Array} words - Array of words to place
  * @param {number} size - Grid size
  * @param {number} level - Current level (determines allowed directions)
- * @returns {Object} Grid data with grid array and word placements
+ * @returns {Object} Grid array and the placements that succeeded
  */
-export const generateGrid = (words, size, level) => {
+const placeAllWords = (words, size, level) => {
     const grid = createEmptyGrid(size);
     const allowedDirections = getAllowedDirections(level);
     const placements = [];
@@ -56,7 +61,6 @@ export const generateGrid = (words, size, level) => {
         (a, b) => getGridWord(b).length - getGridWord(a).length
     );
 
-    // Try to place each word
     for (const word of sortedWords) {
         // Strip spaces — the grid contains only letters, no blank cells
         const gridWord = getGridWord(word);
@@ -66,17 +70,45 @@ export const generateGrid = (words, size, level) => {
             // Tag the placement with the original config word so the hint
             // system can look it up by display/config word later.
             placements.push({ ...placement, configWord: word });
-        } else {
-            console.warn(`Failed to place word: ${word}`);
         }
     }
 
+    return { grid, placements };
+};
+
+/**
+ * Generate a complete word search grid.
+ * Retries with a fresh grid until every word is placed, so a level can
+ * always be finished.
+ * @param {Array} words - Array of words to place
+ * @param {number} size - Grid size
+ * @param {number} level - Current level (determines allowed directions)
+ * @returns {Object} Grid data with grid array and word placements
+ */
+export const generateGrid = (words, size, level) => {
+    let best = null;
+
+    for (let attempt = 0; attempt < MAX_GRID_ATTEMPTS; attempt++) {
+        const result = placeAllWords(words, size, level);
+        if (!best || result.placements.length > best.placements.length) {
+            best = result;
+        }
+        if (result.placements.length === words.length) break;
+    }
+
+    if (best.placements.length < words.length) {
+        const placed = new Set(best.placements.map((p) => p.configWord));
+        words
+            .filter((word) => !placed.has(word))
+            .forEach((word) => console.warn(`Failed to place word: ${word}`));
+    }
+
     // Fill remaining cells with random letters
-    fillEmptyCells(grid);
+    fillEmptyCells(best.grid);
 
     return {
-        grid,
-        placements,
+        grid: best.grid,
+        placements: best.placements,
         size,
         level,
     };
