@@ -9,6 +9,7 @@ import {
     onAuthStateChanged
 } from 'firebase/auth';
 import { auth } from '../config/firebase';
+import { getAuthErrorMessage } from '../utils/authErrors';
 
 export const useAuth = () => {
     const [user, setUser] = useState(null);
@@ -34,7 +35,7 @@ export const useAuth = () => {
             const result = await signInAnonymously(auth);
             return result.user;
         } catch (err) {
-            setError(err.message);
+            setError(getAuthErrorMessage(err));
             console.error('Anonymous sign in error:', err);
             return null;
         }
@@ -49,7 +50,7 @@ export const useAuth = () => {
             const result = await signInWithEmailAndPassword(auth, email, password);
             return result.user;
         } catch (err) {
-            setError(err.message);
+            setError(getAuthErrorMessage(err));
             console.error('Sign in error:', err);
             return null;
         }
@@ -64,7 +65,7 @@ export const useAuth = () => {
             const result = await createUserWithEmailAndPassword(auth, email, password);
             return result.user;
         } catch (err) {
-            setError(err.message);
+            setError(getAuthErrorMessage(err));
             console.error('Sign up error:', err);
             return null;
         }
@@ -79,7 +80,7 @@ export const useAuth = () => {
             await sendPasswordResetEmail(auth, email);
             return true;
         } catch (err) {
-            setError(err.message);
+            setError(getAuthErrorMessage(err));
             console.error('Password reset error:', err);
             return false;
         }
@@ -93,7 +94,7 @@ export const useAuth = () => {
             setError(null);
             await firebaseSignOut(auth);
         } catch (err) {
-            setError(err.message);
+            setError(getAuthErrorMessage(err));
             console.error('Sign out error:', err);
         }
     };
