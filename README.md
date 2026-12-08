@@ -239,9 +239,9 @@ firebase deploy
 - **Back** = Backwards (words can be reversed horizontally, vertically, or diagonally)
 
 **Featured Topics:**
-- Women's health conditions (PMDD, Endometriosis, Osteoporosis)
-- Workplace challenges (Glass Cliff, Manterruption, Tokenism)
-- Empowerment concepts (Allyship, Advocacy, Sponsorship, Intersectionality)
+- Women's health conditions (PMDD, PMOS, Endometriosis, Osteoporosis)
+- Workplace challenges (Glass Cliff, Double Bind, Tokenism)
+- Empowerment concepts (Allyship, Advocacy, Sponsorship, Mentorship)
 
 ---
 

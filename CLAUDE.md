@@ -4,7 +4,7 @@
 
 **Silatha Word Search Game** is a browser-based word search puzzle game themed around women's empowerment, health awareness, and workplace equality. Players locate hidden words in a letter grid across 6 progressively harder levels. The game is deployed at [silathagame.web.app](https://silathagame.web.app) and built with React + Firebase.
 
-The educational angle is central: every word in every level is drawn from topics such as women's health conditions (e.g., ENDOMETRIOSIS, PMDD), workplace inequality concepts (e.g., GLASSCLIFF, TOKENISM), and empowerment vocabulary (e.g., INTERSECTIONALITY, AGENCY).
+The educational angle is central: every word in every level is drawn from topics such as women's health conditions (e.g., ENDOMETRIOSIS, PMDD), workplace inequality concepts (e.g., GLASSCLIFF, TOKENISM), and empowerment vocabulary (e.g., MENTORSHIP, AGENCY).
 
 ---
 

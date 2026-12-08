@@ -50,9 +50,13 @@ const DEFINITIONS = {
         display: 'Miscarriage',
         definition: 'The loss of a pregnancy before the baby can survive. Beyond the physical experience, it carries deep grief that is often suffered in silence. It is far more common than most people realise.',
     },
-    MANTERRUPTION: {
-        display: 'Manterruption',
-        definition: 'The pattern where women are interrupted more often than men, especially in meetings. Interruptions reduce influence and send the message that her contribution is less important.',
+    PMOS: {
+        display: 'PMOS',
+        definition: 'PMOS stands for Polyendocrine Metabolic Ovarian Syndrome, the updated name for the condition previously known as PCOS. Agreed internationally in May 2026, the change moves away from the misleading association with ovarian cysts. Instead, it highlights the condition\'s broader hormonal, metabolic and ovarian dimensions.',
+    },
+    INSULIN: {
+        display: 'Insulin',
+        definition: 'Insulin is a hormone produced by the pancreas that regulates blood sugar. In PMOS, insulin resistance can occur, meaning the body\'s cells respond less effectively to insulin, affecting metabolic health.',
     },
     ENDOMETRIOSIS: {
         display: 'Endometriosis',
@@ -62,17 +66,13 @@ const DEFINITIONS = {
         display: 'Osteoporosis',
         definition: 'A condition that makes bones weaker and more fragile over time. It affects women disproportionately — especially after menopause — yet is often underestimated or caught too late.',
     },
-    INTERSECTIONALITY: {
-        display: 'Intersectionality',
-        definition: 'Gender doesn\'t act alone — it interacts with race, class, disability, sexuality, and more. A woman of colour may face both sexism and racism at once, creating combined barriers that require their own understanding and solutions.',
+    THYROID: {
+        display: 'Thyroid',
+        definition: 'The thyroid is a small, butterfly-shaped gland in the neck that acts like the body\'s metabolic thermostat. It produces hormones that regulate energy use, heart rate and body temperature. When thyroid hormones are out of balance, menstrual cycles and fertility can also be affected.',
     },
     DOUBLEBIND: {
         display: 'Double Bind',
         definition: 'The leadership trap where women lose no matter what. Be assertive and she\'s "aggressive." Be warm and she\'s "not leadership material." Men doing the same get praised; women get penalised.',
-    },
-    MICROAGGRESSION: {
-        display: 'Microaggression',
-        definition: 'Subtle comments or behaviours that communicate bias — sometimes disguised as jokes. Examples: "you\'re surprisingly smart," or ignoring a woman\'s idea until a man repeats it. Each one seems minor, but they add up.',
     },
     HYPERANDROGENISM: {
         display: 'Hyperandrogenism',
@@ -102,9 +102,9 @@ const DEFINITIONS = {
         display: 'Impostor Syndrome',
         definition: 'The feeling of not being good enough, even when evidence proves otherwise. Many women experience this in spaces where they are underrepresented or judged more harshly. It\'s a response to unequal systems, not a personal flaw.',
     },
-    EMPOWERMENT: {
-        display: 'Empowerment',
-        definition: 'Gaining the confidence, skills, and resources to take control of your own life — having real access to opportunities, education, decision-making, and freedom from discrimination.',
+    MENTORSHIP: {
+        display: 'Mentorship',
+        definition: 'A supportive professional relationship where experienced leaders help women navigate career transitions, build confidence, advocate for their needs and access leadership opportunities.',
     },
 };
 
